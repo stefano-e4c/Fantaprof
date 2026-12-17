@@ -5,69 +5,11 @@ const achievementRoutes = require('./achievements');
 
 const router = express.Router();
 
-// Scoring events
-const SCORING_EVENTS = {
-  // BONUS (positive)
-  'assenza': { name: 'Assenza', points: 20, emoji: '🏖️' },
-  'area_relax': { name: 'Area Relax', points: 30, emoji: '😴' },
-  'parolaccia': { name: 'Parolaccia', points: 30, emoji: '🤬' },
-  'gergo_giovanile': { name: 'Gergo Giovanile', points: 15, emoji: '🗣️' },
-  'lavagna': { name: 'Scrive alla Lavagna', points: 5, emoji: '📝' },
-  'correzione_immediata': { name: 'Correzione Immediata', points: 5, emoji: '✅' },
-  'malore': { name: 'Malore in Classe', points: 200, emoji: '🏥' },
-  'complimento': { name: 'Complimento', points: 10, emoji: '💕' },
-  'pc_sabotato': { name: 'PC Sabotato', points: 5, emoji: '💻' },
-  'inciampa': { name: 'Inciampa o Cade', points: 20, emoji: '🤸' },
-  'video': { name: 'Fa Vedere un Video', points: 15, emoji: '🎬' },
-  'risata': { name: 'Risata', points: 10, emoji: '😂' },
-  'esercitazione': { name: 'Esercitazione', points: 20, emoji: '📚' },
-  'monocromo': { name: 'Veste Monocromo', points: 10, emoji: '👔' },
-  'litiga_prof': { name: 'Litiga con un Prof', points: 100, emoji: '🥊' },
-  'litiga_alunno': { name: 'Litiga con un Alunno', points: 50, emoji: '😤' },
-  'meme': { name: 'Meme', points: 10, emoji: '🐸' },
-  'divulgatore': { name: 'Divulgatore d\'Oro', points: 20, emoji: '🎓' },
-  'influencer': { name: 'Prof Influencer', points: 5, emoji: '📱' },
-  'empatia': { name: 'Empatia', points: 20, emoji: '🤗' },
-  'esce_verifica': { name: 'Esce Durante Verifica', points: 15, emoji: '🚪' },
-  'nota_merito': { name: 'Nota di Merito', points: 35, emoji: '🌟' },
-  'capriola': { name: 'Capriola', points: 150, emoji: '🤸‍♂️' },
-  'dimentica_verifiche': { name: 'Dimentica Verifiche', points: 30, emoji: '🤷' },
-  'caccia_nota': { name: 'Caccia Nota', points: 25, emoji: '📜' },
-  'mette_10': { name: 'Mette 10', points: 50, emoji: '💯' },
-
-  // MALUS (negative)
-  'sbaglia': { name: 'Sbaglia', points: -10, emoji: '❌' },
-  'arriva_tardi': { name: 'Arriva Tardi', points: -10, emoji: '⏰' },
-  'verifica_giorno_dopo': { name: 'Verifica Giorno Dopo', points: -15, emoji: '😱' },
-  'battuta_boomer': { name: 'Battuta Boomer', points: -15, emoji: '🧓' },
-  'mette_nota': { name: 'Mette Nota', points: -30, emoji: '📋' },
-  'dimentica_verifiche_malus': { name: 'Dimentica Verifiche (con panico)', points: -20, emoji: '😰' },
-  'pois': { name: 'Vestiti a Pois', points: -5, emoji: '🔴' },
-  'assenza_supplente': { name: 'Assenza con Supplente', points: -10, emoji: '👤' },
-  'insulta': { name: 'Insulta', points: -10, emoji: '😠' },
-  'mette_ritardo': { name: 'Mette Ritardo', points: -5, emoji: '⌛' },
-  'ritardo_pochi_min': { name: 'Ritardo di Pochi Minuti', points: -20, emoji: '⏱️' },
-  'fuoriclasse': { name: 'Fuoriclasse', points: -5, emoji: '🚶' },
-  'bagno_abolito': { name: 'Bagno Abolito', points: -15, emoji: '🚽' },
-  'nota_ingiusta': { name: 'Nota Ingiusta', points: -30, emoji: '😡' },
-  'memoria': { name: 'Se la Memoria non mi Inganna', points: -5, emoji: '🧠' },
-  'total_black': { name: 'Total Black', points: -10, emoji: '🖤' },
-  'ritira_tel': { name: 'Ritira Telefono', points: -15, emoji: '📵' },
-  'rompe': { name: 'Rompe Qualcosa', points: -20, emoji: '💥' },
-  'non_mette_nota': { name: 'Non Mette Nota a ZIC', points: -100, emoji: '🤐' },
-};
+const { SCORING_EVENTS, listEvents } = require('../scoring');
 
 // Get scoring events
 router.get('/events', authenticateToken, requireAdmin, (req, res) => {
-  const events = Object.entries(SCORING_EVENTS).map(([code, event]) => ({
-    code,
-    ...event
-  }));
-
-  const bonus = events.filter(e => e.points > 0).sort((a, b) => b.points - a.points);
-  const malus = events.filter(e => e.points < 0).sort((a, b) => a.points - b.points);
-
-  res.json({ bonus, malus });
+  res.json(listEvents());
 });
 
 // Add professor

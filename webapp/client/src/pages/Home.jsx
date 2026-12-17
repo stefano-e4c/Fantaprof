@@ -148,6 +148,38 @@ const Home = () => {
           </button>
         </motion.div>
 
+        {/* Rules teaser */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+        >
+          <Link
+            to="/rules"
+            className="card"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '14px',
+              padding: 'clamp(14px, 4vw, 18px)',
+              marginBottom: 'clamp(16px, 4vw, 24px)',
+              textDecoration: 'none',
+              color: 'inherit',
+              background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.12)), var(--bg-card)',
+              borderColor: 'rgba(16,185,129,0.3)'
+            }}
+          >
+            <span style={{ fontSize: '30px' }}>📖</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ fontWeight: '700', fontSize: 'clamp(14px, 3.5vw, 16px)' }}>Come si fanno punti?</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(12px, 3vw, 13px)', marginTop: '2px' }}>
+                Tutti i bonus, i malus e il trucco del capitano
+              </p>
+            </div>
+            <ChevronRight size={20} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+          </Link>
+        </motion.div>
+
         {/* My Teams */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

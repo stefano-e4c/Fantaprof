@@ -4,8 +4,7 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-const BUDGET = 100;
-const TEAM_SIZE = 5;
+const { BUDGET, TEAM_SIZE } = require('../scoring');
 
 // Get user's teams
 router.get('/my', authenticateToken, (req, res) => {

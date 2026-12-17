@@ -35,6 +35,9 @@ export const markAllNotificationsRead = () => axios.put(`${API_URL}/notification
 export const deleteNotification = (id) => axios.delete(`${API_URL}/notifications/${id}`);
 export const clearNotifications = () => axios.delete(`${API_URL}/notifications`);
 
+// Rules
+export const getRules = () => axios.get(`${API_URL}/rules`);
+
 // Admin
 export const getScoringEvents = () => axios.get(`${API_URL}/admin/events`);
 export const addProfessor = (data) => axios.post(`${API_URL}/admin/professors`, data);

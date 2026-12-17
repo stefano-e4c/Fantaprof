@@ -13,6 +13,7 @@ const leagueRoutes = require('./routes/leagues');
 const achievementRoutes = require('./routes/achievements');
 const adminRoutes = require('./routes/admin');
 const notificationRoutes = require('./routes/notifications');
+const rulesRoutes = require('./routes/rules');
 
 const app = express();
 const server = http.createServer(app);
@@ -48,6 +49,7 @@ app.use('/api/leagues', leagueRoutes);
 app.use('/api/achievements', achievementRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/rules', rulesRoutes);
 
 // Health check endpoint for Railway
 app.get('/api/health', (req, res) => {

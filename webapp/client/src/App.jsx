@@ -9,6 +9,7 @@ import Leagues from './pages/Leagues';
 import LeagueDetail from './pages/LeagueDetail';
 import Achievements from './pages/Achievements';
 import Admin from './pages/Admin';
+import Rules from './pages/Rules';
 
 const ProtectedRoute = ({ children, adminOnly = false }) => {
   const { user, loading } = useAuth();
@@ -104,6 +105,12 @@ function App() {
       <Route path="/achievements" element={
         <ProtectedRoute>
           <Achievements />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/rules" element={
+        <ProtectedRoute>
+          <Rules />
         </ProtectedRoute>
       } />
 

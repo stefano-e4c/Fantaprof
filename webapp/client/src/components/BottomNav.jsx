@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, Trophy, Users, Award, Settings } from 'lucide-react';
+import { Home, Trophy, Users, Award, Settings, BookOpen } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const BottomNav = () => {
@@ -22,6 +22,11 @@ const BottomNav = () => {
       <NavLink to="/leagues" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
         <Users size={iconSize} />
         <span>Leghe</span>
+      </NavLink>
+
+      <NavLink to="/rules" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+        <BookOpen size={iconSize} />
+        <span>Regole</span>
       </NavLink>
 
       <NavLink to="/achievements" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
