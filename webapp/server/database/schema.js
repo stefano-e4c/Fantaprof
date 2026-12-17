@@ -193,4 +193,7 @@ if (!adminUser) {
   console.log('Admin user password reset to: admin');
 }
 
+// Populate demo data (only when no team exists yet)
+require('./seed').seedDemoData(db);
+
 module.exports = db;
